@@ -26,7 +26,9 @@ services:
       - key: MAX_CONCURRENT_PER_CLIENT
         value: "6"
       - key: STREAM_WORKERS
-        value: "4"
+        value: "6"
+      - key: MEDIA_SESSIONS_PER_DC
+        value: "2"
       - key: AUTO_TUNNEL
         value: "True"
       - key: TUNNEL_PROTOCOL

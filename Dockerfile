@@ -9,18 +9,20 @@ ENV PYTHONUNBUFFERED=1 \
     MAX_CONCURRENT_TRANSMISSIONS=32 \
     MAX_CONCURRENT_STREAMS=16 \
     MAX_CONCURRENT_PER_CLIENT=6 \
+    STREAM_WORKERS=4 \
     STREAM_PIPELINE=4 \
     CACHE_MAX_ITEMS=256 \
-    AUTO_TUNNEL=True
+    AUTO_TUNNEL=True \
+    TUNNEL_PROTOCOL=auto
 
 WORKDIR /app
 
 RUN apt-get update && \
     apt-get install -y --no-install-recommends \
-        ca-certificates \
-        curl \
-        git \
-        ffmpeg \
+    ca-certificates \
+    curl \
+    git \
+    ffmpeg \
     && ARCH=$(dpkg --print-architecture) && \
     if [ "$ARCH" = "amd64" ]; then CF_ARCH="amd64"; \
     elif [ "$ARCH" = "arm64" ]; then CF_ARCH="arm64"; \
@@ -30,11 +32,13 @@ RUN apt-get update && \
     apt-get clean && \
     rm -rf /var/lib/apt/lists/* /tmp/* /var/tmp/*
 
+COPY --from=ghcr.io/astral-sh/uv:latest /uv /uvx /usr/local/bin/
+
 RUN useradd -m -u 1000 appuser
 
 COPY requirements.txt .
 
-RUN pip install --no-cache-dir -r requirements.txt
+RUN uv pip install --system --no-cache -r requirements.txt
 
 COPY . .
 

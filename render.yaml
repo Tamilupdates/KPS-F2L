@@ -20,15 +20,17 @@ services:
       - key: WORKERS
         value: "4"
       - key: MAX_CONCURRENT_TRANSMISSIONS
-        value: "32"
+        value: "16"
       - key: MAX_CONCURRENT_STREAMS
         value: "16"
       - key: MAX_CONCURRENT_PER_CLIENT
         value: "6"
-      - key: STREAM_PIPELINE
+      - key: STREAM_WORKERS
         value: "4"
       - key: AUTO_TUNNEL
         value: "True"
+      - key: TUNNEL_PROTOCOL
+        value: "auto"
       - key: TUNNEL_MODE
         value: "single"
       - key: MALLOC_ARENA_MAX

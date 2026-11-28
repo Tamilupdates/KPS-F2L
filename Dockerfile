@@ -19,10 +19,10 @@ WORKDIR /app
 
 RUN apt-get update && \
     apt-get install -y --no-install-recommends \
-    ca-certificates \
-    curl \
-    git \
-    ffmpeg \
+        ca-certificates \
+        curl \
+        git \
+        ffmpeg \
     && ARCH=$(dpkg --print-architecture) && \
     if [ "$ARCH" = "amd64" ]; then CF_ARCH="amd64"; \
     elif [ "$ARCH" = "arm64" ]; then CF_ARCH="arm64"; \
@@ -38,7 +38,14 @@ RUN useradd -m -u 1000 appuser
 
 COPY requirements.txt .
 
-RUN uv pip install --system --no-cache -r requirements.txt
+RUN apt-get update && \
+    apt-get install -y --no-install-recommends \
+        build-essential \
+        libssl-dev \
+    && uv pip install --system --no-cache -r requirements.txt && \
+    apt-get purge -y --auto-remove build-essential libssl-dev && \
+    apt-get clean && \
+    rm -rf /var/lib/apt/lists/* /tmp/* /var/tmp/*
 
 COPY . .
 

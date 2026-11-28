@@ -6,9 +6,10 @@ ENV PYTHONUNBUFFERED=1 \
     MALLOC_ARENA_MAX=2 \
     PORT=10000 \
     WORKERS=4 \
-    MAX_CONCURRENT_TRANSMISSIONS=16 \
+    MAX_CONCURRENT_TRANSMISSIONS=32 \
     MAX_CONCURRENT_STREAMS=16 \
     MAX_CONCURRENT_PER_CLIENT=6 \
+    STREAM_PIPELINE=4 \
     CACHE_MAX_ITEMS=256 \
     AUTO_TUNNEL=True
 
@@ -19,8 +20,6 @@ RUN apt-get update && \
         ca-certificates \
         curl \
         git \
-        build-essential \
-        libssl-dev \
         ffmpeg \
     && ARCH=$(dpkg --print-architecture) && \
     if [ "$ARCH" = "amd64" ]; then CF_ARCH="amd64"; \

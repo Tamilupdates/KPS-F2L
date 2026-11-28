@@ -20,11 +20,13 @@ services:
       - key: WORKERS
         value: "4"
       - key: MAX_CONCURRENT_TRANSMISSIONS
-        value: "16"
+        value: "32"
       - key: MAX_CONCURRENT_STREAMS
         value: "16"
       - key: MAX_CONCURRENT_PER_CLIENT
         value: "6"
+      - key: STREAM_PIPELINE
+        value: "4"
       - key: AUTO_TUNNEL
         value: "True"
       - key: TUNNEL_MODE

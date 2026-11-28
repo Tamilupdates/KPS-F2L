@@ -1,0 +1,33 @@
+services:
+  - type: web
+    name: kps-f2l-server
+    runtime: docker
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: API_ID
+        sync: false
+      - key: API_HASH
+        sync: false
+      - key: BOT_TOKEN
+        sync: false
+      - key: BIN_CHANNEL
+        sync: false
+      - key: DATABASE_URL
+        sync: false
+      - key: OWNER_ID
+        sync: false
+      - key: WORKERS
+        value: "4"
+      - key: MAX_CONCURRENT_TRANSMISSIONS
+        value: "16"
+      - key: MAX_CONCURRENT_STREAMS
+        value: "16"
+      - key: MAX_CONCURRENT_PER_CLIENT
+        value: "6"
+      - key: AUTO_TUNNEL
+        value: "True"
+      - key: TUNNEL_MODE
+        value: "single"
+      - key: MALLOC_ARENA_MAX
+        value: "2"

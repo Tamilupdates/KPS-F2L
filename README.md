@@ -1,6 +1,6 @@
 <div align="center">
 
-### Server Branch - Hugging Face
+### Server Branch
 
 <!--
 

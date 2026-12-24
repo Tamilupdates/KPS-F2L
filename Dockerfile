@@ -27,11 +27,11 @@ RUN pip install --no-cache-dir uv
 COPY requirements.txt .
 RUN uv pip install --system -r requirements.txt
 
-COPY . .
-RUN chmod -R a+rX /app
+COPY --chown=10001:10001 . .
+RUN chown 10001:10001 /app && chmod -R u+rwX,go+rX /app
 
 USER 10001:10001
 
 EXPOSE 8080
 
-CMD ["bash", "kps.sh"]
+ENTRYPOINT ["bash", "kps.sh"]

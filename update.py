@@ -35,10 +35,13 @@ if CONFIG_FILE_URL:
 else:
     logger.warning('CONFIG_FILE_URL not set, skipping config download')
 
+env_upstream_repo = (getenv('UPSTREAM_REPO') or '').strip()
+env_upstream_branch = (getenv('UPSTREAM_BRANCH') or '').strip()
+
 load_dotenv('config.env', override=True)
 
-UPSTREAM_REPO = (getenv('UPSTREAM_REPO') or '').strip()
-UPSTREAM_BRANCH = (getenv('UPSTREAM_BRANCH') or 'main').strip() or 'main'
+UPSTREAM_REPO = env_upstream_repo or (getenv('UPSTREAM_REPO') or '').strip()
+UPSTREAM_BRANCH = env_upstream_branch or (getenv('UPSTREAM_BRANCH') or 'main').strip() or 'main'
 SELF_UPDATE_ENABLED = getenv('SELF_UPDATE_ENABLED', '1').strip().lower() not in ('0', 'false', 'no', 'off')
 
 if UPSTREAM_REPO and SELF_UPDATE_ENABLED:
